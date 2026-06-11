@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Histórico — European Morning Brief{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Histórico de Briefings</h1>
+  <p class="page-sub">Arquivo completo das edições anteriores</p>
+</div>
+
+<div class="history-grid">
+  {% for b in briefings %}
+  <a href="/briefing/{{ b.date }}" class="history-card">
+    <div class="history-date">{{ b.date }}</div>
+    <div class="history-title">{{ b.title }}</div>
+    <div class="history-meta">
+      <span>📰 {{ b.news_count }} notícias</span>
+      <span>⏱ {{ b.reading_time_minutes }} min</span>
+    </div>
+    {% if b.topics_list %}
+    <div class="history-topics">
+      {% for t in b.topics_list[:4] %}
+      <span class="tag">{{ t }}</span>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </a>
+  {% else %}
+  <div class="empty-state">
+    <div class="empty-icon">📭</div>
+    <p class="empty-sub">Nenhum briefing no arquivo ainda.</p>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}European Morning Brief{% if briefing %} — {{ briefing.date }}{% endif %}{% endblock %}
+
+{% block content %}
+
+{% if not briefing %}
+<!-- Empty state -->
+<div class="empty-state">
+  <div class="empty-icon">🇪🇺</div>
+  <h1 class="empty-title">Aguardando o briefing de hoje</h1>
+  <p class="empty-sub">O briefing é gerado automaticamente às 06:30 (horário de Brasília).<br>Se você acabou de configurar o sistema, execute o pipeline manualmente.</p>
+  <code class="empty-cmd">python run.py --mock</code>
+</div>
+
+{% else %}
+<!-- Briefing content -->
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-sticky">
+      <div class="sidebar-card">
+        <div class="sidebar-label">Edições recentes</div>
+        {% for item in history %}
+        <a href="/briefing/{{ item.date }}" class="sidebar-item {% if item.date == briefing.date %}sidebar-item--active{% endif %}">
+          <span class="sidebar-date">{{ item.date }}</span>
+          <span class="sidebar-news">{{ item.news_count }} notícias · {{ item.reading_time_minutes }}min</span>
+          {% if item.topics_list %}
+          <div class="sidebar-topics">
+            {% for t in item.topics_list[:3] %}
+            <span class="sidebar-topic">{{ t }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </a>
+        {% endfor %}
+        <a href="/historico" class="sidebar-more">Ver todo o histórico →</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Briefing main -->
+  <div class="briefing-container">
+    {{ briefing.content_html | safe }}
+  </div>
+
+</div>
+{% endif %}
+
+{% endblock %}

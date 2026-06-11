@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Busca — European Morning Brief{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Buscar Briefings</h1>
+  <p class="page-sub">Pesquise em todos os briefings arquivados</p>
+</div>
+
+<form action="/busca" method="get" class="search-form">
+  <div class="search-input-wrap">
+    <input
+      type="text"
+      name="q"
+      value="{{ query }}"
+      placeholder="Ex: inflação, sanções, energia..."
+      class="search-input"
+      autofocus
+      minlength="3"
+    >
+    <button type="submit" class="search-btn">Buscar</button>
+  </div>
+</form>
+
+{% if query %}
+<div class="search-results">
+  <div class="search-count">
+    {% if results %}
+    {{ results|length }} resultado(s) para "<strong>{{ query }}</strong>"
+    {% else %}
+    Nenhum resultado para "<strong>{{ query }}</strong>"
+    {% endif %}
+  </div>
+
+  {% for b in results %}
+  <a href="/briefing/{{ b.date }}" class="history-card">
+    <div class="history-date">{{ b.date }}</div>
+    <div class="history-title">{{ b.title }}</div>
+    <div class="history-meta">
+      <span>📰 {{ b.news_count }} notícias</span>
+      <span>⏱ {{ b.reading_time_minutes }} min</span>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="European Morning Brief — Análise diária dos principais acontecimentos da União Europeia">
+  <title>{% block title %}European Morning Brief{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/main.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">
+        <span class="nav-flag">🇪🇺</span>
+        <span class="nav-name">Morning Brief</span>
+      </a>
+      <div class="nav-links">
+        <a href="/" class="nav-link {% if page == 'home' %}active{% endif %}">Hoje</a>
+        <a href="/historico" class="nav-link {% if page == 'history' %}active{% endif %}">Histórico</a>
+        <a href="/estatisticas" class="nav-link {% if page == 'stats' %}active{% endif %}">Temas</a>
+        <a href="/busca" class="nav-link {% if page == 'search' %}active{% endif %}">Busca</a>
+        <button class="theme-toggle" id="themeToggle" title="Alternar modo escuro">
+          <span class="theme-icon">◐</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main content -->
+  <main class="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-text">
+        <span class="footer-flag">🇪🇺</span>
+        <strong>European Morning Brief</strong> — Análise diária da União Europeia
+      </p>
+      <p class="footer-sub">
+        Fontes: European Commission · European Parliament · Council of the EU · European Central Bank
+      </p>
+    </div>
+  </footer>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>

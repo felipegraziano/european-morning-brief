@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Estatísticas — European Morning Brief{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">Temas Mais Frequentes</h1>
+  <p class="page-sub">{{ total_briefings }} briefings gerados · análise de temas recorrentes</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stats-card stats-card--full">
+    <h2 class="stats-card-title">Distribuição de Temas</h2>
+    {% if topics %}
+    {% set max_count = topics[0].count %}
+    <div class="topics-chart">
+      {% for t in topics %}
+      <div class="topic-bar-item">
+        <div class="topic-bar-label">{{ t.topic }}</div>
+        <div class="topic-bar-track">
+          <div class="topic-bar-fill" style="width: {{ (t.count / max_count * 100)|int }}%"></div>
+        </div>
+        <div class="topic-bar-count">{{ t.count }}x</div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="empty-sub">Nenhum dado disponível ainda.</p>
+    {% endif %}
+  </div>
+
+  <div class="stats-card">
+    <h2 class="stats-card-title">Atividade Mensal</h2>
+    <div class="month-grid">
+      {% set ns = namespace(prev_month='') %}
+      {% for b in history[-30:] %}
+      {% set month = b.date[:7] %}
+      {% if month != ns.prev_month %}
+      {% set ns.prev_month = month %}
+      <div class="month-label">{{ month }}</div>
+      {% endif %}
+      <a href="/briefing/{{ b.date }}" class="month-dot" title="{{ b.date }}"></a>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="stats-card">
+    <h2 class="stats-card-title">Top 5 Temas</h2>
+    <ol class="top-topics">
+      {% for t in topics[:5] %}
+      <li class="top-topic-item">
+        <span class="top-topic-name">{{ t.topic }}</span>
+        <span class="top-topic-count">{{ t.count }} aparições</span>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+{% endblock %}

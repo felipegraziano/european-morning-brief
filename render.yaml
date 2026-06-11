@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: european-morning-brief
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --timeout 120
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: FLASK_DEBUG
+        value: "false"
+      - key: BRIEFING_HOUR
+        value: "6"
+      - key: BRIEFING_MINUTE
+        value: "50"
+
+  # Cron job para geração diária (Render Cron Jobs — plano gratuito)
+  - type: cron
+    name: european-morning-brief-cron
+    env: python
+    buildCommand: pip install -r requirements.txt
+    schedule: "50 9 * * *"   # 06:50 BRT = 09:50 UTC
+    startCommand: python run.py
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
